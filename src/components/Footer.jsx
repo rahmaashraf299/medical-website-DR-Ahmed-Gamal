@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { Phone, MapPin, MessageCircle, Calendar, Sparkles, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Phone, MapPin, MessageCircle, Calendar, AlertCircle, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Facebook, Instagram, TikTok } from './BrandIcons';
 import logoImg from '../assets/images/logo.png';
 
@@ -249,6 +249,23 @@ export default function Footer() {
               {isArabic ? 'الحجز والاستفسار' : 'Booking & Contact'}
             </h4>
             <div className="space-y-3 font-semibold text-xs sm:text-sm">
+              {/* Unified Booking Phone */}
+              <a
+                href="tel:+201044551331"
+                className="flex items-center text-gray-700 hover:text-primary-dark transition-colors duration-200 group cursor-pointer"
+              >
+                <div className="w-8 h-8 rounded-lg bg-white border border-gray-200/60 flex items-center justify-center mr-2.5 rtl:ml-2.5 rtl:mr-0 flex-shrink-0 group-hover:border-primary">
+                  <Phone size={16} className="text-primary-dark" />
+                </div>
+                <div>
+                  <span className="text-[11px] text-gray-500 block">
+                    {isArabic ? 'للحجز والاستفسار (جميع الفروع)' : 'Booking & Inquiry (All Branches)'}
+                  </span>
+                  <span dir="ltr" className="font-extrabold text-gray-900 text-sm inline-block">01044551331</span>
+                </div>
+              </a>
+
+              {/* Unified Booking WhatsApp */}
               <a
                 href="https://wa.me/201044551331"
                 target="_blank"
@@ -259,36 +276,46 @@ export default function Footer() {
                   <MessageCircle size={16} className="text-[#25D366]" />
                 </div>
                 <div>
-                  <span className="text-[11px] text-gray-500 block">{isArabic ? 'فرع التجمع الخامس (واتساب)' : 'New Cairo Branch'}</span>
-                  <span className="font-extrabold text-gray-900 text-sm dir-ltr">01044551331</span>
+                  <span className="text-[11px] text-gray-500 block">
+                    {isArabic ? 'واتساب الحجز الموحد' : 'Booking WhatsApp'}
+                  </span>
+                  <span dir="ltr" className="font-extrabold text-gray-900 text-sm inline-block">01044551331</span>
                 </div>
               </a>
 
+              {/* Heliopolis Emergency WhatsApp (Clearly Distinguished) */}
               <a
-                href="tel:01229997680"
-                className="flex items-center text-gray-700 hover:text-primary-dark transition-colors duration-200 group cursor-pointer"
+                href="https://wa.me/201092672757"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center bg-rose-50/90 border border-rose-200 rounded-xl p-2 text-rose-800 hover:bg-rose-100 transition-colors duration-200 group cursor-pointer"
               >
-                <div className="w-8 h-8 rounded-lg bg-white border border-gray-200/60 flex items-center justify-center mr-2.5 rtl:ml-2.5 rtl:mr-0 flex-shrink-0 group-hover:border-primary">
-                  <Phone size={16} className="text-primary-dark" />
+                <div className="w-8 h-8 rounded-lg bg-white border border-rose-200 flex items-center justify-center mr-2.5 rtl:ml-2.5 rtl:mr-0 flex-shrink-0">
+                  <AlertCircle size={16} className="text-rose-600" />
                 </div>
                 <div>
-                  <span className="text-[11px] text-gray-500 block">{isArabic ? 'فرع مدينة نصر (اتصال)' : 'Nasr City Branch'}</span>
-                  <span className="font-extrabold text-gray-900 text-sm dir-ltr">01229997680</span>
+                  <span className="text-[11px] text-rose-700 font-bold block">
+                    {isArabic ? 'طوارئ عيادة مصر الجديدة (واتساب)' : 'Heliopolis Emergency (WhatsApp)'}
+                  </span>
+                  <span dir="ltr" className="font-extrabold text-rose-900 text-sm inline-block">01092672757</span>
                 </div>
               </a>
 
-              <a
-                href="tel:01272222090"
-                className="flex items-center text-gray-700 hover:text-primary-dark transition-colors duration-200 group cursor-pointer"
-              >
-                <div className="w-8 h-8 rounded-lg bg-white border border-gray-200/60 flex items-center justify-center mr-2.5 rtl:ml-2.5 rtl:mr-0 flex-shrink-0 group-hover:border-primary">
-                  <Phone size={16} className="text-primary-dark" />
-                </div>
-                <div>
-                  <span className="text-[11px] text-gray-500 block">{isArabic ? 'فرع مصر الجديدة (اتصال)' : 'Heliopolis Branch'}</span>
-                  <span className="font-extrabold text-gray-900 text-sm dir-ltr">01272222090</span>
-                </div>
-              </a>
+              {/* Quick Branch Google Maps Links */}
+              <div className="pt-1 space-y-1.5">
+                {t('clinics.list', { returnObjects: true }).map((clinic, idx) => (
+                  <a
+                    key={clinic.id || idx}
+                    href={clinic.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-xs text-gray-700 hover:text-primary-dark font-bold transition-colors"
+                  >
+                    <MapPin size={13} className="text-primary-dark shrink-0" />
+                    <span>{clinic.name}</span>
+                  </a>
+                ))}
+              </div>
 
               {/* Book Appointment CTA Button with Pink/Mauve Gradient */}
               <div className="pt-2">

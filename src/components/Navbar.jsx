@@ -78,7 +78,7 @@ export default function Navbar() {
               {/* Booking & Inquiry Info Link */}
               <div className="flex items-center gap-2 font-extrabold">
                 <PhoneCall size={16} className="text-[#FCB7C7]" />
-                <a href="tel:01044551331" className="hover:underline">
+                <a href="tel:+201044551331" className="hover:underline">
                   {locale === 'ar' ? 'للحجز والاستعلام: 01044551331' : 'Booking & Inquiry: 01044551331'}
                 </a>
               </div>

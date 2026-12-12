@@ -65,24 +65,55 @@ export const translations = {
       bookButton: 'احجز موعداً عبر واتساب',
       callButton: 'اتصل بنا الآن',
       bookingInquiry: 'للحجز والاستفسار:',
+      emergencyLabel: 'للطوارئ عبر واتساب:',
       list: [
         {
-          name: 'عيادة التجمع الخامس',
-          address: 'ميديكال بارك بريمير، خلف المستشفى الجوي',
-          phone: '01044551331',
-          mapUrl: 'https://maps.app.goo.gl/JN9Mg5yRrUwy6Vdn8?g_st=ic'
-        },
-        {
+          id: 'nasr-city',
           name: 'عيادة مدينة نصر',
-          address: '30 ش محمد يوسف موسى، متفرع من ش علي أمين، أمام مستشفى جايدا',
-          phone: '01229997680',
-          mapUrl: 'https://maps.app.goo.gl/u8rfsi9pcFYWSD1F7'
+          clinicName: '',
+          address: 'عيادات مستشفى جايدا',
+          phone: '01044551331',
+          telHref: 'tel:+201044551331',
+          whatsappUrl: 'https://wa.me/201044551331',
+          mapUrl: 'https://maps.app.goo.gl/VBb631k5FC3TVswb9?g_st=ic',
+          mapQuery: 'Jaida Hospital, Nasr City, Cairo',
+          schedules: [
+            { days: 'السبت:', hours: 'من ٦ إلى ٨ مساءً' },
+            { days: 'الاثنين:', hours: 'من ٦ إلى ٨ مساءً' },
+            { days: 'الأربعاء:', hours: 'من ٣ إلى ٥ مساءً' }
+          ]
         },
         {
+          id: 'heliopolis',
           name: 'عيادة مصر الجديدة',
-          address: 'رمسيس سنتر - 12 ش بطرس غالي - روكسي',
-          phone: '01272222090',
-          mapUrl: 'https://maps.app.goo.gl/SrsRRsZ4rQVzAVDq5?g_st=aw'
+          clinicName: 'عيادات فايتال كير',
+          address: 'رمسيس سنتر – ١٢ شارع بطرس غالي – روكسي – مصر الجديدة – الدور الأول',
+          phone: '01044551331',
+          telHref: 'tel:+201044551331',
+          whatsappUrl: 'https://wa.me/201044551331',
+          emergencyWhatsapp: '01092672757',
+          emergencyWhatsappUrl: 'https://wa.me/201092672757',
+          mapUrl: 'https://maps.app.goo.gl/SrsRRsZ4rQVzAVDq5?g_st=aw',
+          mapQuery: '12 Botros Ghaly, Roxy, Heliopolis, Cairo',
+          schedules: [
+            { days: 'السبت:', hours: 'من ٤ إلى ٦ مساءً' },
+            { days: 'الثلاثاء:', hours: 'من ٦ إلى ٨ مساءً' }
+          ]
+        },
+        {
+          id: 'fifth-settlement',
+          name: 'عيادة التجمع الخامس',
+          clinicName: 'عيادة ميديكال بارك',
+          address: 'ميديكال بارك بريميير، بجوار صيدلية الطرشوبي ومستشفى كوينز رويال، خلف المستشفى الجوي، الدور الأول، عيادة ١٤٠.',
+          phone: '01044551331',
+          telHref: 'tel:+201044551331',
+          whatsappUrl: 'https://wa.me/201044551331',
+          mapUrl: 'https://maps.app.goo.gl/JN9Mg5yRrUwy6Vdn8?g_st=ic',
+          mapQuery: 'Medical Park Premier, New Cairo',
+          schedules: [
+            { days: 'الاثنين:', hours: 'من ٤ إلى ٦ مساءً' },
+            { days: 'الأربعاء:', hours: 'من ٦ إلى ٨ مساءً' }
+          ]
         }
       ]
     },
@@ -111,9 +142,9 @@ export const translations = {
       title: 'تواصل معنا',
       subtitle: 'نحن هنا للإجابة على استفساراتكم وتأمين حجوزاتكم في كافة الفروع',
       whatsAppCTA: 'تواصل مباشرة عبر واتساب للحجز الفوري',
-      generalInquiries: 'الرقم الموحد للتواصل والحجز',
-      hours: 'مواعيد العمل والاستقبال',
-      hoursDesc: 'يومياً من الساعة 2 ظهراً حتى 10 مساءً (يرجى الحجز والتأكيد مسبقاً قبل الحضور)',
+      generalInquiries: 'الرقم الموحد للحجز والاستفسار',
+      hours: 'مواعيد العيادات والفروع',
+      hoursDesc: 'يرجى الحجز والتأكيد مسبقاً قبل الحضور وفقاً لمواعيد كل فرع الموضحة أدناه.',
       socials: 'تابع الدكتور على منصات التواصل الاجتماعي'
     },
     videos: {
@@ -201,24 +232,55 @@ export const translations = {
       bookButton: 'Book via WhatsApp',
       callButton: 'Call Us Now',
       bookingInquiry: 'For Bookings & Inquiry:',
+      emergencyLabel: 'Emergency WhatsApp:',
       list: [
         {
-          name: 'Fifth Settlement Clinic',
-          address: 'Medical Park Premier, Behind the Air Force Hospital',
-          phone: '01044551331',
-          mapUrl: 'https://maps.app.goo.gl/JN9Mg5yRrUwy6Vdn8?g_st=ic'
-        },
-        {
+          id: 'nasr-city',
           name: 'Nasr City Clinic',
-          address: '30 Mohamed Youssef Moussa St, branching from Ali Amin St, in front of Jaida Hospital',
-          phone: '01229997680',
-          mapUrl: 'https://maps.app.goo.gl/u8rfsi9pcFYWSD1F7'
+          clinicName: '',
+          address: 'Jaida Hospital Clinics',
+          phone: '01044551331',
+          telHref: 'tel:+201044551331',
+          whatsappUrl: 'https://wa.me/201044551331',
+          mapUrl: 'https://maps.app.goo.gl/VBb631k5FC3TVswb9?g_st=ic',
+          mapQuery: 'Jaida Hospital, Nasr City, Cairo',
+          schedules: [
+            { days: 'Saturday:', hours: '6:00 PM - 8:00 PM' },
+            { days: 'Monday:', hours: '6:00 PM - 8:00 PM' },
+            { days: 'Wednesday:', hours: '3:00 PM - 5:00 PM' }
+          ]
         },
         {
+          id: 'heliopolis',
           name: 'Heliopolis Clinic',
-          address: 'Ramses Center - 12 Botros Ghaly St - Roxy',
-          phone: '01272222090',
-          mapUrl: 'https://maps.app.goo.gl/SrsRRsZ4rQVzAVDq5?g_st=aw'
+          clinicName: 'Vital Care Clinics',
+          address: 'Ramses Center – 12 Botros Ghaly St – Roxy – Heliopolis – 1st Floor',
+          phone: '01044551331',
+          telHref: 'tel:+201044551331',
+          whatsappUrl: 'https://wa.me/201044551331',
+          emergencyWhatsapp: '01092672757',
+          emergencyWhatsappUrl: 'https://wa.me/201092672757',
+          mapUrl: 'https://maps.app.goo.gl/SrsRRsZ4rQVzAVDq5?g_st=aw',
+          mapQuery: '12 Botros Ghaly, Roxy, Heliopolis, Cairo',
+          schedules: [
+            { days: 'Saturday:', hours: '4:00 PM - 6:00 PM' },
+            { days: 'Tuesday:', hours: '6:00 PM - 8:00 PM' }
+          ]
+        },
+        {
+          id: 'fifth-settlement',
+          name: 'Fifth Settlement Clinic',
+          clinicName: 'Medical Park Clinic',
+          address: 'Medical Park Premier, next to El-Tarshouby Pharmacy and Queens Royal Hospital, behind the Air Force Hospital, 1st Floor, Clinic 140.',
+          phone: '01044551331',
+          telHref: 'tel:+201044551331',
+          whatsappUrl: 'https://wa.me/201044551331',
+          mapUrl: 'https://maps.app.goo.gl/JN9Mg5yRrUwy6Vdn8?g_st=ic',
+          mapQuery: 'Medical Park Premier, New Cairo',
+          schedules: [
+            { days: 'Monday:', hours: '4:00 PM - 6:00 PM' },
+            { days: 'Wednesday:', hours: '6:00 PM - 8:00 PM' }
+          ]
         }
       ]
     },
@@ -247,9 +309,9 @@ export const translations = {
       title: 'Contact Us',
       subtitle: 'We are happy to answer your inquiries and secure your bookings across all branches',
       whatsAppCTA: 'Connect directly on WhatsApp for instant booking',
-      generalInquiries: 'Central Booking & Hotline',
-      hours: 'Working Hours',
-      hoursDesc: 'Daily from 2:00 PM to 10:00 PM (Prior booking is required and highly recommended)',
+      generalInquiries: 'Central Booking & Inquiry',
+      hours: 'Branches & Working Hours',
+      hoursDesc: 'Prior booking is required before visiting according to each branch schedule below.',
       socials: 'Follow Dr. Ahmed Gamal on Social Media'
     },
     videos: {

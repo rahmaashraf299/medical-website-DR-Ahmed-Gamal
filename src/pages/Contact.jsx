@@ -6,13 +6,17 @@ import {
   MessageCircle, 
   Clock, 
   Share2, 
-  CheckCircle
+  CheckCircle,
+  MapPin,
+  AlertCircle
 } from 'lucide-react';
 import { Facebook, Instagram, TikTok } from '../components/BrandIcons';
 
 export default function Contact() {
   const { locale, t } = useLanguage();
   const whatsappLink = "https://wa.me/201044551331";
+  const emergencyWhatsappLink = "https://wa.me/201092672757";
+  const clinics = t('clinics.list', { returnObjects: true });
 
   // Page Transition variants
   const pageVariants = {
@@ -102,34 +106,60 @@ export default function Contact() {
           {/* 2. Clinic Contact Details */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             
-            {/* Phone Hotlines */}
-            <div className="space-y-4">
-              <div className="flex items-center space-x-2.5 rtl:space-x-reverse">
-                <Phone className="w-5 h-5 text-primary-dark" />
-                <h4 className="font-extrabold text-gray-900 font-cairo">
-                  {t('contact.generalInquiries')}
-                </h4>
+            {/* Phone Hotlines & Emergency WhatsApp */}
+            <div className="space-y-5">
+              <div className="space-y-3">
+                <div className="flex items-center space-x-2.5 rtl:space-x-reverse">
+                  <Phone className="w-5 h-5 text-primary-dark" />
+                  <h4 className="font-extrabold text-gray-900 font-cairo">
+                    {t('contact.generalInquiries')}
+                  </h4>
+                </div>
+                <div className="pl-7 rtl:pl-0 rtl:pr-7 space-y-2">
+                  <a
+                    href="tel:+201044551331"
+                    dir="ltr"
+                    className="inline-flex items-center gap-2 text-lg font-extrabold text-primary-dark hover:underline"
+                  >
+                    01044551331
+                  </a>
+                  <p className="text-xs sm:text-sm text-gray-600 font-bold leading-relaxed">
+                    {locale === 'ar'
+                      ? 'موحد للحجز والاستفسار لجميع الفروع (مدينة نصر – مصر الجديدة – التجمع الخامس)'
+                      : 'Unified booking & inquiry line for all branches (Nasr City – Heliopolis – Fifth Settlement)'}
+                  </p>
+                </div>
               </div>
-              <ul className="space-y-2 pl-7 rtl:pl-0 rtl:pr-7 text-gray-700 font-bold text-sm sm:text-base">
-                <li>
-                  <a href="tel:01044551331" className="hover:underline hover:text-primary-dark">
-                    01044551331 ({locale === 'ar' ? 'فرع التجمع الخامس' : 'Fifth Settlement Branch'})
-                  </a>
-                </li>
-                <li>
-                  <a href="tel:01229997680" className="hover:underline hover:text-primary-dark">
-                    01229997680 ({locale === 'ar' ? 'فرع مدينة نصر' : 'Nasr City Branch'})
-                  </a>
-                </li>
-                <li>
-                  <a href="tel:01272222090" className="hover:underline hover:text-primary-dark">
-                    01272222090 ({locale === 'ar' ? 'فرع مصر الجديدة' : 'Heliopolis Branch'})
-                  </a>
-                </li>
-              </ul>
+
+              {/* Distinct Emergency WhatsApp Card for Heliopolis */}
+              <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-2">
+                <div className="flex items-center gap-2 text-rose-800 font-extrabold text-sm">
+                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <span>
+                    {locale === 'ar'
+                      ? 'للطوارئ عبر واتساب – عيادة مصر الجديدة'
+                      : 'Emergency WhatsApp – Heliopolis Clinic'}
+                  </span>
+                </div>
+                <p className="text-xs text-rose-700 font-semibold">
+                  {locale === 'ar'
+                    ? 'مخصص لحالات الطوارئ فقط (منفصل عن رقم الحجز الموحد)'
+                    : 'Dedicated for emergencies only (separate from regular booking)'}
+                </p>
+                <a
+                  href={emergencyWhatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  dir="ltr"
+                  className="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm px-4 py-2 rounded-xl shadow-xs transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>01092672757</span>
+                </a>
+              </div>
             </div>
 
-            {/* Working Hours */}
+            {/* Working Hours & Branch Schedules */}
             <div className="space-y-4">
               <div className="flex items-center space-x-2.5 rtl:space-x-reverse">
                 <Clock className="w-5 h-5 text-primary-dark" />
@@ -137,9 +167,39 @@ export default function Contact() {
                   {t('contact.hours')}
                 </h4>
               </div>
-              <p className="pl-7 rtl:pl-0 rtl:pr-7 text-xs sm:text-sm text-gray-700 leading-relaxed font-bold">
+              <p className="pl-7 rtl:pl-0 rtl:pr-7 text-xs sm:text-sm text-gray-600 leading-relaxed font-bold">
                 {t('contact.hoursDesc')}
               </p>
+              <div className="pl-7 rtl:pl-0 rtl:pr-7 space-y-3">
+                {clinics.map((clinic, idx) => (
+                  <div key={clinic.id || idx} className="bg-[#F8FAFC] border border-gray-200/70 rounded-xl p-3.5 space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-extrabold text-gray-900 text-sm">
+                        {clinic.name}
+                        {clinic.clinicName ? ` (${clinic.clinicName})` : ''}
+                      </span>
+                      <a
+                        href={clinic.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-extrabold text-primary-dark hover:underline"
+                      >
+                        <MapPin className="w-3.5 h-3.5" />
+                        <span>{locale === 'ar' ? 'الخريطة' : 'Map'}</span>
+                      </a>
+                    </div>
+                    <p className="text-xs text-gray-600 font-semibold">{clinic.address}</p>
+                    <div className="text-xs text-gray-800 font-bold space-y-0.5 pt-0.5">
+                      {clinic.schedules?.map((sched, sIdx) => (
+                        <div key={sIdx}>
+                          <span>{sched.days} </span>
+                          <span className="text-primary-dark font-extrabold">{sched.hours}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
           </div>

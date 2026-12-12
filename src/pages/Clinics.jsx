@@ -1,11 +1,10 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Clock, Compass } from 'lucide-react';
+import { MapPin, Phone, Clock, MessageCircle, AlertCircle } from 'lucide-react';
 
 export default function Clinics() {
   const { locale, t } = useLanguage();
-  const whatsappLink = "https://wa.me/201044551331";
 
   // Page Transition variants
   const pageVariants = {
@@ -23,34 +22,6 @@ export default function Clinics() {
       transition: { duration: 0.6, ease: "easeOut" } 
     }
   };
-
-  const branchDetails = [
-    {
-      schedules: locale === 'ar' ? [
-        { days: 'السبت:', hours: '2 - 5 م' },
-        { days: 'الثلاثاء والخميس:', hours: '6 - 9 م' }
-      ] : [
-        { days: 'Saturday:', hours: '2:00 PM - 5:00 PM' },
-        { days: 'Tuesday & Thursday:', hours: '6:00 PM - 9:00 PM' }
-      ]
-    },
-    {
-      schedules: locale === 'ar' ? [
-        { days: 'السبت والاثنين:', hours: '6 - 9 م' },
-        { days: 'الأربعاء:', hours: '3 - 6 م' }
-      ] : [
-        { days: 'Saturday & Monday:', hours: '6:00 PM - 9:00 PM' },
-        { days: 'Wednesday:', hours: '3:00 PM - 6:00 PM' }
-      ]
-    },
-    {
-      schedules: locale === 'ar' ? [
-        { days: 'الأحد والأربعاء:', hours: '6 - 9 م' }
-      ] : [
-        { days: 'Sunday & Wednesday:', hours: '6:00 PM - 9:00 PM' }
-      ]
-    }
-  ];
 
   return (
     <motion.div
@@ -75,79 +46,104 @@ export default function Clinics() {
         </div>
       </section>
 
-      {/* Clinics Grid Layout (Matching Reference Design) */}
+      {/* Clinics Grid Layout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {t('clinics.list', { returnObjects: true }).map((clinic, index) => {
-            const coordinatesQuery = index === 0 
-              ? "Medical Park Premier, New Cairo" 
-              : index === 1 
-              ? "30 Mohamed Youssef Moussa, Nasr City" 
-              : "12 Botros Ghaly, Roxy, Heliopolis";
+          {t('clinics.list', { returnObjects: true }).map((clinic, index) => (
+            <motion.div
+              key={clinic.id || index}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={sectionVariants}
+              whileHover={{ y: -6, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.05)" }}
+              className="bg-white rounded-xl border border-gray-250/20 shadow-sm overflow-hidden flex flex-col justify-between transition-all duration-300"
+            >
+              {/* Header: Clinic Branch & Optional Sub-name */}
+              <div className="bg-brand-bg border-b border-gray-200/50 py-4 px-4 text-center min-h-[78px] flex flex-col justify-center">
+                <h3 className="text-xl font-bold text-[#1A3D54] font-cairo">
+                  {clinic.name}
+                </h3>
+                {clinic.clinicName && (
+                  <p className="text-xs sm:text-sm font-extrabold text-primary-dark mt-0.5">
+                    {clinic.clinicName}
+                  </p>
+                )}
+              </div>
 
-            return (
-              <motion.div
-                key={index}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-                variants={sectionVariants}
-                whileHover={{ y: -6, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.05)" }}
-                className="bg-white rounded-xl border border-gray-250/20 shadow-sm overflow-hidden flex flex-col justify-between transition-all duration-300"
-              >
-                {/* Header: Solid Light Mint Green Background, Dark Green Title */}
-                <div className="bg-brand-bg border-b border-gray-200/50 py-4 text-center">
-                  <h3 className="text-xl font-bold text-[#1A3D54] font-cairo">
-                    {clinic.name}
-                  </h3>
-                </div>
+              {/* Body Content */}
+              <div className="p-6 flex flex-col space-y-5 flex-grow">
+                
+                {/* Top Details Section */}
+                <div className="space-y-4 flex flex-col justify-start">
+                  {/* Address Detail */}
+                  <div className="flex items-start space-x-2.5 rtl:space-x-reverse text-gray-700 text-sm font-semibold text-right rtl:text-right ltr:text-left">
+                    <MapPin className="w-5 h-5 text-primary-dark flex-shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-gray-900">{locale === 'ar' ? 'العنوان: ' : 'Address: '}</strong>
+                      {clinic.address}
+                    </span>
+                  </div>
 
-                {/* Body Content */}
-                <div className="p-6 flex flex-col space-y-5 flex-grow">
-                  
-                  {/* Top Details Section (Fixed Min-Height to align Maps across all cards) */}
-                  <div className="space-y-4 min-h-[220px] lg:min-h-[245px] flex flex-col justify-start">
-                    {/* Address Detail */}
-                    <div className="flex items-start space-x-2.5 rtl:space-x-reverse text-gray-700 text-sm font-semibold text-right rtl:text-right ltr:text-left">
-                      <MapPin className="w-5 h-5 text-primary-dark flex-shrink-0 mt-0.5" />
+                  {/* Booking Phone Detail */}
+                  <div className="flex items-start space-x-2.5 rtl:space-x-reverse text-gray-700 text-sm font-semibold text-right rtl:text-right ltr:text-left">
+                    <Phone className="w-5 h-5 text-primary-dark flex-shrink-0 mt-0.5" />
+                    <div>
                       <span>
-                        <strong className="text-gray-900">{locale === 'ar' ? 'العنوان: ' : 'Address: '}</strong>
-                        {clinic.address}
+                        <strong className="text-gray-900">{t('clinics.bookingInquiry')} </strong>
                       </span>
-                    </div>
-
-                    {/* Phone Call Detail */}
-                    <div className="flex items-start space-x-2.5 rtl:space-x-reverse text-gray-700 text-sm font-semibold text-right rtl:text-right ltr:text-left">
-                      <Phone className="w-5 h-5 text-primary-dark flex-shrink-0 mt-0.5" />
-                      <div>
-                        <span>
-                          <strong className="text-gray-900">{locale === 'ar' ? 'اتصل للحجز: ' : 'Call for Booking: '}</strong>
-                        </span>
-                        <a href={`tel:${clinic.phone}`} className="hover:underline text-primary-dark font-extrabold block text-base mt-0.5">
-                          {clinic.phone}
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Schedule Details */}
-                    <div className="flex items-start space-x-2.5 rtl:space-x-reverse text-gray-700 text-sm font-semibold text-right rtl:text-right ltr:text-left">
-                      <Clock className="w-5 h-5 text-primary-dark flex-shrink-0 mt-0.5" />
-                      <div className="text-xs sm:text-sm font-semibold text-gray-600 space-y-1">
-                        <strong className="text-gray-900 block font-bold">{locale === 'ar' ? 'المواعيد:' : 'Schedule:'}</strong>
-                        {branchDetails[index]?.schedules?.map((sched, sIdx) => (
-                          <div key={sIdx} className="flex flex-wrap gap-1 text-gray-800">
-                            <span className="font-bold text-gray-900">{sched.days}</span>
-                            <span className="font-extrabold text-primary-dark">{sched.hours}</span>
-                          </div>
-                        ))}
-                      </div>
+                      <a
+                        href={clinic.telHref}
+                        dir="ltr"
+                        className="hover:underline text-primary-dark font-extrabold inline-block text-base mt-0.5"
+                      >
+                        {clinic.phone}
+                      </a>
                     </div>
                   </div>
 
+                  {/* Heliopolis Emergency WhatsApp (Clearly Distinguished) */}
+                  {clinic.emergencyWhatsapp && (
+                    <div className="flex items-start space-x-2.5 rtl:space-x-reverse bg-rose-50 border border-rose-200 rounded-lg px-3 py-2.5 text-sm font-semibold text-right rtl:text-right ltr:text-left">
+                      <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <span className="text-rose-900 font-bold block">
+                          {t('clinics.emergencyLabel')}
+                        </span>
+                        <a
+                          href={clinic.emergencyWhatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          dir="ltr"
+                          className="hover:underline text-rose-700 font-extrabold inline-block text-base mt-0.5"
+                        >
+                          {clinic.emergencyWhatsapp}
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Schedule Details */}
+                  <div className="flex items-start space-x-2.5 rtl:space-x-reverse text-gray-700 text-sm font-semibold text-right rtl:text-right ltr:text-left">
+                    <Clock className="w-5 h-5 text-primary-dark flex-shrink-0 mt-0.5" />
+                    <div className="text-xs sm:text-sm font-semibold text-gray-600 space-y-1">
+                      <strong className="text-gray-900 block font-bold">{locale === 'ar' ? 'المواعيد:' : 'Working Hours:'}</strong>
+                      {clinic.schedules?.map((sched, sIdx) => (
+                        <div key={sIdx} className="flex flex-wrap gap-1.5 text-gray-800">
+                          <span className="font-bold text-gray-900">{sched.days}</span>
+                          <span className="font-extrabold text-primary-dark">{sched.hours}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Map & Action Buttons (aligned to card bottom) */}
+                <div className="mt-auto space-y-4 pt-2">
                   {/* Embedded Google Map with Open in Maps floating link */}
-                  <div className="relative w-full h-48 rounded-lg overflow-hidden border border-gray-250/30 mt-2 shadow-sm">
+                  <div className="relative w-full h-48 rounded-lg overflow-hidden border border-gray-250/30 shadow-sm">
                     <iframe
-                      src={`https://maps.google.com/maps?q=${encodeURIComponent(coordinatesQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
+                      src={`https://maps.google.com/maps?q=${encodeURIComponent(clinic.mapQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
                       className="w-full h-full border-0"
                       allowFullScreen=""
                       loading="lazy"
@@ -165,8 +161,8 @@ export default function Clinics() {
                     </a>
                   </div>
 
-                  {/* Bottom Buttons: WhatsApp & Google Maps */}
-                  <div className="pt-4 border-t border-gray-100 mt-auto space-y-2">
+                  {/* Action Buttons */}
+                  <div className="pt-4 border-t border-gray-100 space-y-2">
                     <a
                       href={`https://wa.me/20${clinic.phone.replace(/^0/, '')}?text=${encodeURIComponent(
                         locale === 'ar' 
@@ -175,10 +171,28 @@ export default function Clinics() {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold text-sm transition-all duration-200 cursor-pointer shadow-sm"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold text-sm transition-all duration-200 cursor-pointer shadow-sm"
                     >
+                      <MessageCircle className="w-4 h-4" />
                       <span>{locale === 'ar' ? 'حجز واتساب للفرع' : 'Book Branch WhatsApp'}</span>
                     </a>
+
+                    {clinic.emergencyWhatsappUrl && (
+                      <a
+                        href={clinic.emergencyWhatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm transition-all duration-200 cursor-pointer shadow-sm"
+                      >
+                        <AlertCircle className="w-4 h-4" />
+                        <span>
+                          {locale === 'ar'
+                            ? `طوارئ مصر الجديدة عبر واتساب (${clinic.emergencyWhatsapp})`
+                            : `Heliopolis Emergency WhatsApp (${clinic.emergencyWhatsapp})`}
+                        </span>
+                      </a>
+                    )}
+
                     <a
                       href={clinic.mapUrl}
                       target="_blank"
@@ -188,11 +202,11 @@ export default function Clinics() {
                       <span>{locale === 'ar' ? 'عرض على خريطة جوجل' : 'Show on Google Maps'}</span>
                     </a>
                   </div>
-
                 </div>
-              </motion.div>
-            );
-          })}
+
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </motion.div>
